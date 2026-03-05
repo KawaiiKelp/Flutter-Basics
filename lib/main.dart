@@ -1,111 +1,89 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
+import 'package:flutterbasics/screens/quiz_screen.dart';
+import 'package:flutterbasics/screens/quote_screen.dart';
+import 'package:flutterbasics/screens/bmi_screen.dart';
 
 void main() {
-  runApp(const MaterialApp(home: RandomQuoteApp()));
-}
-
-class RandomQuoteApp extends StatefulWidget {
-  const RandomQuoteApp({super.key});
-
-  @override
-  State<RandomQuoteApp> createState() => _RandomQuoteAppState();
-}
-
-class Quote {
-  String content;
-  String? author;
-
-  Quote({required this.content, this.author = '미상'});
-}
-
-class _RandomQuoteAppState extends State<RandomQuoteApp> {
-  // 명언 리스트
-  List<Quote> quotesList = [
-    Quote(content: '삶이 있는 한 희망은 있다.', author: '키케로'),
-    Quote(content: '산다는 것 그것은 치열한 전투이다.', author: '로맹 롤랑'),
-    Quote(content: '먼저 자신을 비웃어라. 다른 사람이 당신을 비웃기 전에.', author: '엘사 맥스웰'),
-    Quote(
-      content: '절대 어제를 후회하지 마라. 인생은 오늘의 나 안에 있고 내일은 스스로 만드는 것이다.',
-      author: 'L. 론 허바드',
+  runApp(
+    MaterialApp(
+      home: AppHub(),
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(fontFamily: 'Pretendard', useMaterial3: true),
     ),
-  ];
-  Quote currentQuoteItem = Quote(content: '');
+  );
+}
 
-  int currentIndex = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    currentQuoteItem = quotesList[0];
-  }
+class AppHub extends StatelessWidget {
+  const AppHub({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('명언 앱'), backgroundColor: Color(0xff7544bd)),
-      body: Stack(
-        children: [
-          Align(
-            alignment: Alignment(0, -0.2),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Center(
-                child: Text(
-                  currentQuoteItem.content,
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                  textAlign: TextAlign.center,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              'Flutter Basics Hub',
+              style: TextStyle(fontSize: 40, fontWeight: FontWeight.bold),
             ),
-          ),
-          Align(
-            alignment: Alignment(0, 0.2),
-            child: SizedBox(
-              height: 60, // 버튼 영역 확보
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  // 2. 버튼은 Stack의 중앙으로! (좌우 여백 고려 안 함)
-                  Center(
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        minimumSize: Size.zero,
-                        fixedSize: const Size(120, 40),
-                      ),
-                      onPressed: () {
-                        setState(() {
-                          int random;
-                          do {
-                            random = Random().nextInt(quotesList.length);
-                          } while (random == currentIndex);
-                          currentIndex = random;
-                          currentQuoteItem = quotesList[currentIndex];
-                        });
-                      },
-                      child: Text('다음 명언'),
-                    ),
-                  ),
-
-                  // 3. 저자는 오른쪽 끝으로! (버튼 위치와 겹치지 않게 '오른쪽 정렬' 강제)
-                  Positioned(
-                    right: 15, // 오른쪽 끝에서 15만큼만 띄우기
-                    child: Text(
-                      '- ${currentQuoteItem.author ?? '미상'}',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontStyle: FontStyle.italic,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            Text(
+              '재미있(없)는 세 가지 앱을 모아놓은 허브입니다.',
+              style: TextStyle(fontSize: 16),
+              textAlign: TextAlign.center,
             ),
-          ),
-        ],
+            Text(
+              '아래 버튼들을 눌러 앱으로 이동할 수 있어요!',
+              style: TextStyle(fontSize: 16),
+              textAlign: TextAlign.center,
+            ),
+            SizedBox(height: 180),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                minimumSize: Size(200, 40),
+                backgroundColor: Color(0xff7544bd),
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const QuoteScreen()),
+                );
+              },
+              child: Text('명언 모음집 앱으로 이동'),
+            ),
+            SizedBox(height: 10),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                minimumSize: Size(200, 40),
+                backgroundColor: Color(0xff4483bd),
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const BmiScreen()),
+                );
+              },
+              child: Text('BMI 계산기 앱으로 이동'),
+            ),
+            SizedBox(height: 10),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                minimumSize: Size(200, 40),
+                backgroundColor: Color(0xff42bcbd),
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const QuizScreen()),
+                );
+              },
+              child: Text('재밌는 퀴즈 앱으로 이동'),
+            ),
+          ],
+        ),
       ),
     );
   }
